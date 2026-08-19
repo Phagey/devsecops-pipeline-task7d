@@ -1,0 +1,10 @@
+{
+  "name": "devsecops-pipeline-task7d",
+  "version": "1.0.0",
+  "description": "Sample app for Task 7D DevSecOps pipeline integration",
+  "main": "app.js",
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15"
+  }
+}
