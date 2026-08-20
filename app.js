@@ -3,7 +3,7 @@ const { exec } = require('child_process');
 const app = express();
 
 const API_SECRET = "sk_live_51HZ9k2eC8sTaBcDeFgHiJkLmN"; // hardcoded secret - SAST target
-const AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"; // hardcoded AWS-format credential - secrets-detection target
+const AWS_ACCESS_KEY = "AKIATESTFAKEDEMOKEY0"; // hardcoded AWS-format credential - secrets-detection target
 
 app.get('/ping', (req, res) => {
   const host = req.query.host;
