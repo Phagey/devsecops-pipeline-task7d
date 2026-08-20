@@ -1,9 +1,20 @@
 const express = require('express');
 const { exec } = require('child_process');
+const vault = require('node-vault')({
+  apiVersion: 'v1',
+  endpoint: process.env.VAULT_ADDR || 'http://127.0.0.1:8200',
+  token: process.env.VAULT_TOKEN,
+});
+
 const app = express();
 
-const API_SECRET = "sk_live_51HZ9k2eC8sTaBcDeFgHiJkLmN"; // hardcoded secret - SAST target
-const AWS_ACCESS_KEY = "AKIAZQ3XKGJ4MRNP2ABC"; // hardcoded AWS-format credential - secrets-detection target
+let secrets = {};
+
+async function loadSecrets() {
+  const result = await vault.read('secret/data/devsecops-pipeline-task7d/api_keys');
+  secrets = result.data.data;
+  console.log('Secrets loaded from Vault (values not logged)');
+}
 
 app.get('/ping', (req, res) => {
   const host = req.query.host;
@@ -13,4 +24,11 @@ app.get('/ping', (req, res) => {
   });
 });
 
-app.listen(3000, () => console.log('Server running on port 3000'));
+loadSecrets()
+  .then(() => {
+    app.listen(3000, () => console.log('Server running on port 3000'));
+  })
+  .catch((err) => {
+    console.error('Failed to load secrets from Vault:', err.message);
+    process.exit(1);
+  });
