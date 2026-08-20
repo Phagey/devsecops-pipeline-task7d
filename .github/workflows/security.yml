@@ -16,5 +16,26 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run Semgrep (fails build on ERROR-severity findings)
-              run: semgrep scan --config=p/owasp-top-ten --severity=WARNING --severity=ERROR --error
+      - name: Run Semgrep (fails build on WARNING+ severity findings)
+        run: semgrep scan --config=p/owasp-top-ten --severity=WARNING --severity=ERROR --error
+EOFcat > .github/workflows/security.yml << 'EOF'
+name: Security Scanning
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  sast-semgrep:
+    name: SAST - Semgrep
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep (fails build on WARNING+ severity findings)
+        run: semgrep scan --config=p/owasp-top-ten --severity=WARNING --severity=ERROR --error
