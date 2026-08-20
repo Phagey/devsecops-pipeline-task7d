@@ -17,4 +17,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Semgrep (fails build on WARNING+ severity findings)
-        run: semgrep scan --config=p/owasp-top-ten --severity=WARNING --severity=ERROR --error
+        run: semgrep scan --config=p/owasp-top-ten --config=p/security-audit --config=p/secrets --severity=WARNING --severity=ERROR --error
